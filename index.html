@@ -227,6 +227,79 @@ input[type=file]{display:none}
   tbody tr.vrow:not([hidden]){display:block}
   tbody tr.vrow td{display:block;padding:0 0 8px}
 }
+/* ---------- Check-in celebration (weightlifter cartoon) ---------- */
+.cel{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(10,20,24,.55);transition:opacity .3s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cel.out{opacity:0}
+.cel-card{position:relative;width:100%;max-width:340px;background:var(--hb-surface);border:1px solid var(--hb-border);
+  border-radius:24px;padding:20px 20px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden}
+.cel-card::before{content:"";position:absolute;inset:0 0 auto 0;height:58%;
+  background:radial-gradient(120% 90% at 50% 100%,var(--hb-accent-soft) 0,transparent 70%);pointer-events:none}
+.cel-stage{position:relative;width:220px;height:220px;margin:0 auto}
+.cel-stage svg{width:100%;height:100%;overflow:visible}
+.cel-line{position:relative;font:800 24px/30px var(--hb-font);color:var(--hb-title);margin-top:6px}
+.cel-sub{position:relative;color:var(--hb-text-2);margin-top:4px}
+.cel-tap{position:relative;margin-top:14px;font-size:12px;color:var(--hb-muted)}
+.cel-confetti{position:absolute;left:50%;top:40%;width:0;height:0;pointer-events:none}
+.cel-confetti i{position:absolute;left:-4px;top:-6px;width:8px;height:12px;border-radius:2px;opacity:0}
+.cel svg *{transform-box:view-box}
+.cel-armL{transform-origin:85px 95px}
+.cel-armR{transform-origin:115px 95px}
+.cel-dust,.cel-pow{transform-box:fill-box!important;transform-origin:center;opacity:0}
+.cel-smile{opacity:0}
+
+.cel.play .cel-card{animation:celPop .35s cubic-bezier(.2,1.4,.5,1) both}
+.cel.play .cel-stage{animation:celShake 3.4s linear both}
+.cel.play .cel-bar{animation:celBar 3.4s both}
+.cel.play .cel-armL{animation:celArmL 3.4s both}
+.cel.play .cel-armR{animation:celArmR 3.4s both}
+.cel.play .cel-fig{animation:celJump 3.4s both}
+.cel.play .cel-strain{animation:celHide 3.4s step-end both}
+.cel.play .cel-smile{animation:celShow 3.4s step-end both}
+.cel.play .cel-sweat{animation:celSweat 3.4s both}
+.cel.play .cel-dust{animation:celDust 3.4s ease-out both}
+.cel.play .cel-pow{animation:celPow 3.4s ease-out both}
+.cel.play .cel-line,.cel.play .cel-sub{animation:celText .45s 1.9s cubic-bezier(.2,1.4,.5,1) both}
+.cel.play .cel-confetti i{animation:celBurst var(--d) var(--w) cubic-bezier(.15,.7,.4,1) both}
+
+@keyframes celPop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes celBar{
+  0%,8%{transform:translateY(0);animation-timing-function:ease-in-out}
+  32%{transform:translateY(-110px)}
+  37%{transform:translateY(-104px)} 42%,46%{transform:translateY(-110px);animation-timing-function:cubic-bezier(.55,0,1,.6)}
+  55%{transform:translateY(56px);animation-timing-function:ease-out}
+  59%{transform:translateY(44px);animation-timing-function:ease-in}
+  63%,100%{transform:translateY(56px)}}
+@keyframes celArmL{
+  0%,8%{transform:rotate(0);animation-timing-function:ease-in-out}
+  32%,46%{transform:rotate(149.5deg)}
+  56%{transform:rotate(112deg)} 64%{transform:rotate(138deg)} 72%{transform:rotate(108deg)}
+  80%{transform:rotate(138deg)} 88%,100%{transform:rotate(118deg)}}
+@keyframes celArmR{
+  0%,8%{transform:rotate(0);animation-timing-function:ease-in-out}
+  32%,46%{transform:rotate(-149.5deg)}
+  56%{transform:rotate(-112deg)} 64%{transform:rotate(-138deg)} 72%{transform:rotate(-108deg)}
+  80%{transform:rotate(-138deg)} 88%,100%{transform:rotate(-118deg)}}
+@keyframes celJump{
+  0%,8%{transform:translateY(0)} 20%{transform:translateY(3px)} 32%,58%{transform:translateY(0)}
+  65%{transform:translateY(-14px)} 72%{transform:translateY(0)} 79%{transform:translateY(-10px)} 86%,100%{transform:translateY(0)}}
+@keyframes celHide{0%{opacity:1}52%,100%{opacity:0}}
+@keyframes celShow{0%{opacity:0}52%,100%{opacity:1}}
+@keyframes celSweat{0%,16%{opacity:0;transform:translateY(0)} 22%{opacity:1} 44%{opacity:1;transform:translateY(10px)} 48%,100%{opacity:0;transform:translateY(12px)}}
+@keyframes celDust{0%,54%{opacity:0;transform:scale(.2)} 58%{opacity:.9;transform:scale(1)} 76%,100%{opacity:0;transform:translateY(-8px) scale(1.9)}}
+@keyframes celPow{0%,54%{opacity:0;transform:scale(.3) rotate(-10deg)} 58%{opacity:1;transform:scale(1.15) rotate(0)} 64%{transform:scale(1)} 78%,100%{opacity:0;transform:scale(1.1)}}
+@keyframes celShake{
+  0%,55%{transform:none} 57%{transform:translate(-6px,3px)} 59%{transform:translate(5px,-3px)}
+  61%{transform:translate(-4px,2px)} 63%{transform:translate(2px,-1px)} 65%,100%{transform:none}}
+@keyframes celText{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes celBurst{
+  0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}
+  35%{opacity:1;transform:translate(var(--x),var(--y)) rotate(calc(var(--r) * .4)) scale(1)}
+  100%{opacity:0;transform:translate(calc(var(--x) * 1.25),calc(var(--y) + 240px)) rotate(var(--r)) scale(1)}}
+@media (prefers-reduced-motion: reduce){
+  .cel.play *{animation-duration:1ms!important;animation-delay:0s!important}
+  .cel-confetti{display:none}
+}
 </style>
 </head>
 <body>
@@ -452,6 +525,65 @@ input[type=file]{display:none}
     <p class="muted">All data is in the "Attendance" tab of the Google Sheet. Photos are in the Drive folder "Gym Attendance Photos", organised by month → date → department.</p>
   </section>
 </main>
+
+<!-- Check-in celebration: shown once right after a successful live submit -->
+<div class="cel" id="celebrate" role="status" aria-live="polite" hidden>
+  <div class="cel-card">
+    <div class="cel-stage">
+      <svg viewBox="0 0 200 240" aria-hidden="true">
+        <ellipse cx="100" cy="232" rx="88" ry="6" fill="var(--hb-chip)"/>
+        <g class="cel-pow">
+          <path d="M100 196 l9 16 18-6-8 17 18 8-19 5 4 18-15-11-7 17-7-17-15 11 4-18-19-5 18-8-8-17 18 6z" fill="#ffd166" stroke="#ff7b45" stroke-width="2.5" stroke-linejoin="round"/>
+        </g>
+        <g class="cel-fig">
+          <path d="M93 148 L84 226" stroke="#2b3a42" stroke-width="13" stroke-linecap="round"/>
+          <path d="M107 148 L116 226" stroke="#2b3a42" stroke-width="13" stroke-linecap="round"/>
+          <ellipse cx="80" cy="228" rx="11" ry="5" fill="#1e2124"/>
+          <ellipse cx="120" cy="228" rx="11" ry="5" fill="#1e2124"/>
+          <path d="M80 96 Q100 88 120 96 L114 152 L86 152 Z" fill="#00af89"/>
+          <path d="M86 140 L114 140 L115 154 L85 154 Z" fill="#007ac8"/>
+          <text x="100" y="124" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,sans-serif" font-weight="800" font-size="13" fill="#ffffff">HB</text>
+          <rect x="95" y="80" width="10" height="12" rx="3" fill="#e0a872"/>
+          <circle cx="100" cy="66" r="19" fill="#f1c08f"/>
+          <path d="M81 62 Q84 44 100 45 Q116 44 119 62 Q112 52 100 52 Q88 52 81 62 Z" fill="#2b2b2b"/>
+          <rect x="81" y="55" width="38" height="6" rx="3" fill="#ff7b45"/>
+          <circle cx="93" cy="67" r="2.3" fill="#1e2124"/>
+          <circle cx="107" cy="67" r="2.3" fill="#1e2124"/>
+          <path class="cel-strain" d="M93 76 Q100 73 107 76" stroke="#1e2124" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path class="cel-smile" d="M91 73 Q100 86 109 73 Z" fill="#7a2e1d" stroke="#1e2124" stroke-width="1.6" stroke-linejoin="round"/>
+          <path class="cel-sweat" d="M121 52 q4 6 0 9 q-4-3 0-9z" fill="#5cc0e2"/>
+          <g class="cel-armL">
+            <path d="M85 95 L70 150" stroke="#f1c08f" stroke-width="11" stroke-linecap="round"/>
+            <path d="M85 95 L80 113" stroke="#00af89" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="70" cy="150" r="7" fill="#e0a872"/>
+          </g>
+          <g class="cel-armR">
+            <path d="M115 95 L130 150" stroke="#f1c08f" stroke-width="11" stroke-linecap="round"/>
+            <path d="M115 95 L120 113" stroke="#00af89" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="130" cy="150" r="7" fill="#e0a872"/>
+          </g>
+        </g>
+        <g class="cel-bar">
+          <rect x="26" y="147" width="148" height="6" rx="3" fill="#8b99a1"/>
+          <rect x="30" y="126" width="13" height="48" rx="4" fill="#253036"/>
+          <rect x="44" y="132" width="8" height="36" rx="3" fill="#374349"/>
+          <rect x="157" y="126" width="13" height="48" rx="4" fill="#253036"/>
+          <rect x="148" y="132" width="8" height="36" rx="3" fill="#374349"/>
+          <rect x="66" y="146" width="8" height="8" rx="2" fill="#e0a872"/>
+          <rect x="126" y="146" width="8" height="8" rx="2" fill="#e0a872"/>
+        </g>
+        <circle class="cel-dust" cx="30" cy="226" r="9" fill="#b6c2c8"/>
+        <circle class="cel-dust" cx="48" cy="229" r="6" fill="#b6c2c8"/>
+        <circle class="cel-dust" cx="170" cy="226" r="9" fill="#b6c2c8"/>
+        <circle class="cel-dust" cx="152" cy="229" r="6" fill="#b6c2c8"/>
+      </svg>
+      <div class="cel-confetti" id="celConfetti"></div>
+    </div>
+    <div class="cel-line" id="celLine">Beast mode on!</div>
+    <div class="cel-sub" id="celSub"></div>
+    <div class="cel-tap">Tap anywhere to continue</div>
+  </div>
+</div>
 
 <script>
 /* ---------- helpers ---------- */
@@ -1012,6 +1144,7 @@ $('submitBtn').addEventListener('click', async () => {
     resetUpload();
     renderHome();
     $('doneCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    celebrate();
   } catch(e){
     if (isNetErr(e) && saveOffline(payload)){
       resetUpload(); renderHome(); startOfflineRetry();
@@ -1022,6 +1155,49 @@ $('submitBtn').addEventListener('click', async () => {
   }
   busy($('submitBtn'), false);
 });
+
+/* ---------- CHECK-IN CELEBRATION (weightlifter lifts, drops the weight, cheers) ---------- */
+const CEL_LINES = ['Beast mode on! 💪', 'Crushed it!', 'Strong work today!', 'That is how it is done!',
+  'One more day stronger.', 'Consistency wins!', 'Your future self says thanks!', 'Showed up. Lifted. Won.'];
+let celTimers = [];
+function celebrate(){
+  const ov = $('celebrate');
+  celTimers.forEach(clearTimeout); celTimers = [];
+  let last = -1; try { last = +localStorage.getItem('gymCelLast'); } catch(e) {}
+  let i = Math.floor(Math.random() * CEL_LINES.length);
+  if (i === last) i = (i + 1) % CEL_LINES.length;
+  try { localStorage.setItem('gymCelLast', String(i)); } catch(e) {}
+  const n = (me.monthDates || []).length, target = me.minDays || 20, left = target - n;
+  $('celLine').textContent = CEL_LINES[i];
+  $('celSub').textContent = 'Day ' + n + ' this month · ' +
+    (left <= 0 ? 'You are eligible for the gym fee this month.' : left + (left === 1 ? ' more day' : ' more days') + ' to be eligible.');
+  const colors = ['#00af89', '#007ac8', '#ff7b45', '#ffd166', '#4fccae', '#5cc0e2', '#f23028'];
+  let bits = '';
+  for (let k = 0; k < 28; k++){
+    const a = Math.random() * Math.PI * 2, dist = 70 + Math.random() * 90;
+    bits += '<i style="background:' + colors[k % colors.length] +
+      ';--x:' + Math.round(Math.cos(a) * dist) + 'px;--y:' + Math.round(Math.sin(a) * dist * 0.8 - 40) + 'px' +
+      ';--r:' + Math.round(Math.random() * 720 - 360) + 'deg;--d:' + (1.4 + Math.random() * 0.8).toFixed(2) + 's' +
+      ';--w:' + (1.85 + Math.random() * 0.2).toFixed(2) + 's"></i>';
+  }
+  $('celConfetti').innerHTML = bits;
+  ov.classList.remove('play', 'out'); ov.hidden = false;
+  void ov.offsetWidth;
+  ov.classList.add('play');
+  /* phone buzzes when the weight hits the floor (Android; iPhone browsers do not support vibration) */
+  celTimers.push(setTimeout(() => { try { if (navigator.vibrate) navigator.vibrate([70, 40, 140]); } catch(e) {} }, 1870));
+  celTimers.push(setTimeout(closeCelebrate, 5200));
+}
+function closeCelebrate(){
+  const ov = $('celebrate');
+  if (ov.hidden || ov.classList.contains('out')) return;
+  celTimers.forEach(clearTimeout); celTimers = [];
+  ov.classList.add('out');
+  setTimeout(() => { ov.hidden = true; ov.classList.remove('play', 'out'); $('celConfetti').innerHTML = '';
+    $('doneCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300);
+}
+$('celebrate').addEventListener('click', closeCelebrate);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCelebrate(); });
 
 /* ---------- OFFLINE CHECK-IN (save now, upload later) ---------- */
 function todayIST(){ return istString(new Date()).slice(0,10); }
