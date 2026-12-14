@@ -1,9 +1,9 @@
 /* Habuild Gym Check-in: lets the page open without internet (e.g. inside a gym with no signal).
    The page itself is always fetched fresh when online (network first), so updates show up immediately. */
-const CACHE = 'gym-checkin-v1';
+const CACHE = 'gym-checkin-v2';
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html'])).catch(() => {}));
+  event.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png'])).catch(() => {}));
   self.skipWaiting();
 });
 
